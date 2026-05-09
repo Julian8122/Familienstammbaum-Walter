@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahnentafel der Familie Walter · 1660–heute</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bark:#4a3728;--bark2:#6b4f38;
+  --leaf:#2d5a27;--leaf2:#4a8c42;--leaf3:#a8d4a0;
+  --bg:#f4f0e8;--bg2:#ece7da;--bg3:#e4dece;
+  --white:#fdfaf4;
+  --gold:#8b6914;--gold2:#c49a2a;
+  --ink:#1a1208;--ink2:#4a3f2f;--ink3:#7a6a55;
+  --anc-bg:#f5edd8;--anc-bd:#c4a060;
+  --g6-bg:#edf5e8; --g6-bd:#5a9a52;
+  --g7-bg:#fdfaf4; --g7-bd:#b0a080;
+  --g8-bg:#f0f5ee; --g8-bd:#80aa78;
+  --g9-bg:#eef0f8; --g9-bd:#7888b8;
+  --g10-bg:#f5eef8;--g10-bd:#9878b8;
+  --radius:6px;
+  --shadow:0 1px 6px rgba(26,18,8,.10);
+  --shadow-hover:0 3px 16px rgba(26,18,8,.18);
+}
+
+body{background:var(--bg);color:var(--ink);font-family:'EB Garamond',Georgia,serif;font-size:16px;line-height:1.6}
+
+/* ── HEADER ─────────────────────────────────────────── */
+header{
+  background:linear-gradient(180deg,#e8dfc8 0%,var(--bg) 100%);
+  border-bottom:2px solid var(--anc-bd);
+  padding:2.5rem 1.5rem 1.5rem;
+  text-align:center;
+}
+header h1{font-size:clamp(1.8rem,4vw,3rem);font-weight:600;color:var(--bark);letter-spacing:.02em}
+header h1 em{color:var(--leaf);font-style:normal}
+header .tagline{font-family:'Josefin Sans',sans-serif;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink3);margin:.4rem 0 1.2rem}
+.stats{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;margin-top:1rem}
+.stat{text-align:center}
+.stat-n{font-family:'Josefin Sans',sans-serif;font-size:1.6rem;font-weight:600;color:var(--gold);display:block}
+.stat-l{font-family:'Josefin Sans',sans-serif;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+
+/* ── STICKY NAV ──────────────────────────────────────── */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(244,240,232,.95);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--bg3);
+  padding:.5rem 1rem;
+  display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;
+}
+nav input{
+  font-family:'Josefin Sans',sans-serif;font-size:.8rem;letter-spacing:.06em;
+  padding:.32rem .85rem;border:1px solid var(--anc-bd);border-radius:20px;
+  background:var(--white);color:var(--ink);width:200px;flex-shrink:0;
+}
+nav input:focus{outline:none;border-color:var(--leaf2)}
+nav button{
+  font-family:'Josefin Sans',sans-serif;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.3rem .85rem;border:1px solid var(--leaf2);border-radius:20px;
+  background:none;color:var(--leaf);cursor:pointer;transition:all .14s;white-space:nowrap;
+}
+nav button:hover{background:var(--leaf);color:#fff}
+.nav-links{display:flex;gap:.5rem;flex-wrap:wrap;margin-left:auto}
+.nav-link{
+  font-family:'Josefin Sans',sans-serif;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.28rem .7rem;border-radius:14px;border:1px solid var(--bg3);
+  color:var(--ink3);cursor:pointer;transition:all .12s;text-decoration:none;background:none;
+}
+.nav-link:hover{border-color:var(--bark2);color:var(--bark)}
+
+/* ── MAIN ────────────────────────────────────────────── */
+main{max-width:960px;margin:0 auto;padding:2rem 1rem 4rem}
+
+/* ── SECTION HEADERS ─────────────────────────────────── */
+.section-head{
+  display:flex;align-items:center;gap:.75rem;margin:2.5rem 0 1rem;
+}
+.section-head h2{
+  font-family:'Josefin Sans',sans-serif;font-size:.72rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--ink3);white-space:nowrap;
+}
+.section-line{flex:1;height:1px;background:linear-gradient(90deg,var(--bg3),transparent)}
+.section-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+
+/* ── ANCESTOR CHAIN ──────────────────────────────────── */
+.anc-chain{display:flex;flex-direction:column;gap:0;align-items:center;margin:0 auto;max-width:520px}
+.anc-connector{width:2px;height:28px;background:linear-gradient(180deg,var(--gold),var(--gold2));margin:0 auto;opacity:.5}
+.anc-card{
+  width:100%;background:var(--anc-bg);border:1px solid var(--anc-bd);
+  border-radius:var(--radius);padding:.7rem 1rem;cursor:pointer;
+  box-shadow:var(--shadow);transition:box-shadow .14s,transform .14s;
+}
+.anc-card:hover{box-shadow:var(--shadow-hover);transform:translateY(-1px)}
+.anc-card.highlight{outline:2px solid var(--gold2);outline-offset:2px}
+.anc-name{font-weight:600;font-size:1rem;color:var(--ink)}
+.anc-dates{font-family:'Josefin Sans',sans-serif;font-size:.72rem;letter-spacing:.07em;color:var(--ink3);margin-top:1px}
+.anc-role{font-size:.85rem;font-style:italic;color:var(--ink2);margin-top:1px}
+.anc-spouse{font-size:.85rem;color:var(--ink2);margin-top:3px}
+.anc-spouse::before{content:'∞ ';color:var(--gold)}
+
+/* ── GEN 6 GRID ──────────────────────────────────────── */
+.gen6-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:1rem;
+}
+.family-card{
+  background:var(--white);border:1px solid var(--bg3);
+  border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.family-card-head{
+  background:var(--g6-bg);border-bottom:1px solid var(--g6-bd);
+  padding:.6rem 1rem;cursor:pointer;transition:background .12s;
+}
+.family-card-head.anc{
+  background:var(--anc-bg);border-bottom:1px solid var(--anc-bd);
+  padding:.6rem 1rem;cursor:pointer;transition:background .12s;
+}
+.family-card-head:hover{background:#e0f0d8}
+.family-card-head.highlight{outline:2px solid var(--gold2);outline-offset:-2px}
+.fc-name{font-weight:600;font-size:.98rem;color:var(--ink)}
+.fc-dates{font-family:'Josefin Sans',sans-serif;font-size:.68rem;letter-spacing:.07em;color:var(--ink3)}
+.fc-spouse{font-size:.82rem;color:var(--ink2);font-style:italic;margin-top:2px}
+.fc-spouse::before{content:'∞ ';color:var(--leaf2)}
+.fc-role{font-size:.82rem;color:var(--ink3);font-style:normal;margin-top:2px}
+.family-card-body{padding:.6rem 1rem .6rem 1.4rem}
+
+/* ── DESCENDANT TREE INSIDE CARD ─────────────────────── */
+.desc-list{list-style:none;padding:0}
+.desc-item{position:relative;padding:.35rem 0 .35rem 1.1rem;font-size:.88rem}
+.desc-item::before{content:'';position:absolute;left:3px;top:0;bottom:0;width:1px;background:var(--bg3)}
+.desc-item:last-child::before{height:1.1em}
+.desc-item::after{content:'';position:absolute;left:3px;top:1.1em;width:8px;height:1px;background:var(--bg3)}
+.desc-name{font-weight:600;color:var(--ink);cursor:pointer;display:inline}
+.desc-name:hover{color:var(--leaf)}
+.desc-name.highlight{background:rgba(139,105,20,.15);border-radius:3px;padding:0 3px}
+.desc-dates{font-family:'Josefin Sans',sans-serif;font-size:.66rem;letter-spacing:.05em;color:var(--ink3);margin-left:.3rem}
+.desc-spouse{font-size:.8rem;color:var(--ink2);font-style:italic;display:block;margin-top:1px}
+.desc-spouse::before{content:'∞ ';color:var(--ink3)}
+.desc-note{font-size:.8rem;color:var(--ink3);font-style:italic;display:block;margin-top:1px}
+
+/* children of children */
+.desc-list .desc-list{margin-top:2px}
+.desc-list .desc-list .desc-item{font-size:.82rem;padding:.28rem 0 .28rem 1.1rem}
+.desc-list .desc-list .desc-item::before{background:var(--leaf3)}
+.desc-list .desc-list .desc-item::after{background:var(--leaf3)}
+
+/* grandchildren of grandchildren */
+.desc-list .desc-list .desc-list .desc-item{font-size:.77rem}
+.desc-list .desc-list .desc-list .desc-item::before{background:#d0ccc0}
+.desc-list .desc-list .desc-list .desc-item::after{background:#d0ccc0}
+
+/* ── MODAL ───────────────────────────────────────────── */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(26,18,8,.5);z-index:300;align-items:center;justify-content:center}
+.modal-bg.open{display:flex}
+.modal{
+  background:var(--anc-bg);border:1px solid var(--anc-bd);border-radius:8px;
+  padding:0;max-width:500px;width:95%;position:relative;
+  box-shadow:0 20px 60px rgba(26,18,8,.3);max-height:88vh;overflow-y:auto;
+  display:flex;flex-direction:column;
+}
+.modal-head{
+  padding:1.2rem 1.5rem 1rem;
+  border-bottom:1px solid var(--anc-bd);
+  background:linear-gradient(135deg,#ede4cc,var(--anc-bg));
+  position:relative;
+}
+.modal h2{font-size:1.25rem;font-weight:600;color:var(--ink);margin-bottom:.15rem}
+.mrole{font-style:italic;color:var(--leaf2);font-size:.85rem}
+.modal-body{padding:1rem 1.5rem 1.4rem;display:flex;flex-direction:column;gap:.1rem}
+.mclose{position:absolute;top:.9rem;right:1rem;background:none;border:none;cursor:pointer;font-size:1.3rem;color:var(--ink3);line-height:1}
+.mclose:hover{color:var(--ink)}
+
+/* Info grid */
+.mgrid{display:grid;grid-template-columns:auto 1fr;gap:.28rem .85rem;font-size:.88rem;margin-bottom:.5rem}
+.mlbl{font-family:'Josefin Sans',sans-serif;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);padding-top:2px}
+.mval{color:var(--ink2)}
+
+/* Relation sections */
+.msection{margin-top:.85rem}
+.msection-title{
+  font-family:'Josefin Sans',sans-serif;font-size:.6rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.35rem;
+  padding-bottom:.25rem;border-bottom:1px solid var(--bg3);
+}
+.mrelrow{
+  display:flex;align-items:baseline;gap:.5rem;
+  padding:.22rem 0;font-size:.88rem;color:var(--ink2);
+  cursor:pointer;border-radius:4px;transition:background .1s;
+}
+.mrelrow:hover{background:var(--bg2);padding-left:.4rem;}
+.mrelrow .mrname{color:var(--ink);font-weight:500}
+.mrelrow .mrdates{font-family:'Josefin Sans',sans-serif;font-size:.68rem;color:var(--ink3);letter-spacing:.04em}
+.mrelrow .mrrole{font-size:.78rem;color:var(--ink3);font-style:italic}
+.mno-data{font-size:.82rem;color:var(--ink3);font-style:italic;padding:.2rem 0}
+
+footer{text-align:center;padding:1.5rem;font-family:'Josefin Sans',sans-serif;font-size:.68rem;letter-spacing:.12em;color:var(--ink3);border-top:1px solid var(--bg3)}
+
+/* hidden by search */
+.search-hidden{opacity:.2;pointer-events:none}
+
+/* ── RELATIONSHIP FINDER ─────────────────────────────── */
+#rel-btn{
+  margin-left:auto;
+  font-family:'Josefin Sans',sans-serif;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.3rem .9rem;border:1px solid var(--gold);border-radius:20px;
+  background:none;color:var(--gold);cursor:pointer;transition:all .14s;
+}
+#rel-btn.active{background:var(--gold);color:#fff;}
+#rel-bar{
+  display:none;position:sticky;top:41px;z-index:99;
+  background:#f0e8d0;border-bottom:2px solid var(--anc-bd);
+  padding:.55rem 1.2rem;align-items:center;gap:.75rem;flex-wrap:wrap;
+}
+#rel-bar.open{display:flex;}
+.rel-label{font-family:'Josefin Sans',sans-serif;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);}
+.rel-pill{
+  font-family:'Josefin Sans',sans-serif;font-size:.78rem;color:var(--ink2);
+  background:var(--white);border:1px solid var(--anc-bd);border-radius:20px;padding:.18rem .75rem;
+  min-width:100px;text-align:center;
+}
+.rel-pill.selected{border-color:var(--gold);color:var(--ink);font-weight:600;}
+.rel-arrow{color:var(--ink3);font-size:1rem;}
+#rel-result{font-family:'Josefin Sans',sans-serif;font-size:.88rem;font-weight:600;color:var(--leaf);min-width:120px;}
+/* highlight selected persons in rel mode */
+.rel-selected-1{outline:2.5px solid var(--gold)!important;outline-offset:2px;}
+.rel-selected-2{outline:2.5px solid var(--leaf)!important;outline-offset:2px;}
+/* cursor pointer on all clickable names in rel mode */
+body.rel-mode .desc-name,body.rel-mode .anc-card,body.rel-mode .family-card-head{cursor:crosshair!important;}
+
+/* ── EDIT MODE ───────────────────────────────────────── */
+#edit-btn{
+  font-family:'Josefin Sans',sans-serif;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.3rem .9rem;border:1px solid var(--bark2);border-radius:20px;
+  background:none;color:var(--bark2);cursor:pointer;transition:all .14s;
+}
+#edit-btn.active{background:var(--bark2);color:#fff;}
+body.edit-mode .desc-name,
+body.edit-mode .anc-card,
+body.edit-mode .family-card-head{ cursor:pencil!important; }
+body.edit-mode .desc-name:hover{ text-decoration:underline dotted var(--bark2); }
+body.edit-mode .anc-card:hover,
+body.edit-mode .family-card-head:hover{ box-shadow:0 0 0 2px var(--bark2)!important; }
+
+/* Edit panel */
+#edit-panel{
+  display:none;position:fixed;top:0;right:0;bottom:0;
+  width:min(380px,100vw);background:var(--parch);
+  border-left:2px solid var(--anc-bd);
+  box-shadow:-4px 0 24px rgba(26,18,8,.18);
+  z-index:400;flex-direction:column;overflow:hidden;
+}
+#edit-panel.open{display:flex;}
+#edit-panel-head{
+  background:linear-gradient(135deg,#e8dfc8,var(--parch));
+  border-bottom:1px solid var(--anc-bd);
+  padding:1rem 1.2rem .8rem;
+  display:flex;align-items:center;gap:.75rem;
+}
+#edit-panel-head h3{font-size:1rem;font-weight:600;color:var(--bark);flex:1}
+#edit-panel-head .ep-mode{
+  font-family:'Josefin Sans',sans-serif;font-size:.62rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink3);
+}
+#edit-panel-close{
+  background:none;border:none;cursor:pointer;font-size:1.3rem;
+  color:var(--ink3);line-height:1;padding:0;
+}
+#edit-panel-close:hover{color:var(--ink);}
+#edit-panel-body{flex:1;overflow-y:auto;padding:1rem 1.2rem;}
+#edit-panel-foot{
+  border-top:1px solid var(--anc-bd);padding:.75rem 1.2rem;
+  display:flex;gap:.5rem;flex-wrap:wrap;
+}
+
+/* Form fields */
+.ep-field{margin-bottom:.9rem;}
+.ep-label{
+  font-family:'Josefin Sans',sans-serif;font-size:.65rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink3);display:block;margin-bottom:.3rem;
+}
+.ep-input{
+  width:100%;font-family:'EB Garamond',Georgia,serif;font-size:.95rem;
+  color:var(--ink);background:var(--white);
+  border:1px solid var(--anc-bd);border-radius:5px;
+  padding:.38rem .65rem;transition:border-color .12s;
+}
+.ep-input:focus{outline:none;border-color:var(--leaf2);}
+.ep-input.ep-select{cursor:pointer;}
+
+/* Buttons inside panel */
+.ep-btn{
+  font-family:'Josefin Sans',sans-serif;font-size:.72rem;letter-spacing:.1em;
+  text-transform:uppercase;padding:.38rem .9rem;border-radius:20px;
+  cursor:pointer;transition:all .14s;border:1px solid;flex:1;text-align:center;
+}
+.ep-btn-save{border-color:var(--leaf2);background:var(--leaf2);color:#fff;}
+.ep-btn-save:hover{background:var(--leaf);}
+.ep-btn-del{border-color:#c0392b;color:#c0392b;background:none;}
+.ep-btn-del:hover{background:#c0392b;color:#fff;}
+.ep-btn-cancel{border-color:var(--bg3);color:var(--ink3);background:none;}
+.ep-btn-cancel:hover{border-color:var(--ink3);}
+
+/* Add child section */
+.ep-divider{
+  border:none;border-top:1px solid var(--bg3);margin:1rem 0;
+}
+.ep-section-title{
+  font-family:'Josefin Sans',sans-serif;font-size:.62rem;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:.6rem;display:block;
+}
+
+/* Toast */
+#toast{
+  position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(60px);
+  background:var(--bark);color:#fff;
+  font-family:'Josefin Sans',sans-serif;font-size:.78rem;letter-spacing:.08em;
+  padding:.5rem 1.2rem;border-radius:20px;
+  transition:transform .3s;z-index:500;pointer-events:none;
+}
+#toast.show{transform:translateX(-50%) translateY(0);}
+
+/* Edit mode banner */
+#edit-banner{
+  display:none;background:#f0e8d0;border-bottom:1px solid var(--anc-bd);
+  padding:.4rem 1.2rem;font-family:'Josefin Sans',sans-serif;
+  font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink3);text-align:center;
+}
+#edit-banner.open{display:block;}
+
+/* ── ANCESTOR TIMELINE ───────────────────────────────── */
+#anc-timeline{ max-width:620px; margin:0 auto; }
+.anc-row{ display:flex; align-items:stretch; gap:.75rem; margin-bottom:0; }
+.anc-line{
+  display:flex; flex-direction:column; align-items:center;
+  flex-shrink:0; width:20px;
+}
+.anc-dot{
+  width:12px; height:12px; border-radius:50%;
+  background:var(--anc-bd); flex-shrink:0;
+  margin-top:.85rem; z-index:1;
+}
+.anc-dot-last{ background:var(--gold2); width:14px; height:14px; }
+.anc-vline{
+  width:2px; flex:1; min-height:12px;
+  background:linear-gradient(180deg, var(--anc-bd), var(--gold2));
+  opacity:.45; margin-top:2px;
+}
+.anc-tcard{ flex:1; margin-bottom:.6rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Ahnentafel der <em>Familie Walter</em></h1>
+  <p class="tagline">Undingen &amp; Bernstadt · 1660 – heute</p>
+  <div class="stats">
+    <div class="stat"><span class="stat-n" id="cnt-g1">—</span><span class="stat-l">Kinder (Gen. 6)</span></div>
+    <div class="stat"><span class="stat-n" id="cnt-g2">—</span><span class="stat-l">Enkel (Gen. 7)</span></div>
+    <div class="stat"><span class="stat-n" id="cnt-g3">—</span><span class="stat-l">Urenkel (Gen. 8)</span></div>
+    <div class="stat"><span class="stat-n" id="cnt-g4">—</span><span class="stat-l">Ur-Urenkel (Gen. 9)</span></div>
+    <div class="stat"><span class="stat-n" id="cnt-g5">—</span><span class="stat-l">Ur-Ur-Urenkel (Gen. 10)</span></div>
+    <div class="stat"><span class="stat-n" id="cnt-total">—</span><span class="stat-l">Erfasst gesamt</span></div>
+  </div>
+</header>
+
+<nav>
+  <input type="text" id="search" placeholder="Person suchen…" oninput="doSearch(this.value)">
+  <button onclick="clearSearch()">Zurücksetzen</button>
+  <div class="nav-links">
+    <a class="nav-link" href="#stammvaeter">Stammväter</a>
+    <a class="nav-link" href="#generation6">Generation 6</a>
+  </div>
+  <button id="rel-btn" onclick="toggleRelMode()">🔍 Verwandschaft</button>
+  <button id="edit-btn" onclick="toggleEditMode()">✏️ Bearbeiten</button>
+</nav>
+<div id="rel-bar">
+  <span class="rel-label">Modus aktiv — zwei Personen anklicken:</span>
+  <span id="rel-p1" class="rel-pill">Person 1 —</span>
+  <span class="rel-arrow">→</span>
+  <span id="rel-p2" class="rel-pill">Person 2 —</span>
+  <span id="rel-result"></span>
+  <button onclick="resetRelMode()" style="margin-left:auto">Abbrechen</button>
+</div>
+
+
+<div id="edit-banner">✏️ Bearbeitungsmodus aktiv — Person anklicken zum Bearbeiten</div>
+
+<div id="edit-panel">
+  <div id="edit-panel-head">
+    <div>
+      <span class="ep-mode" id="ep-mode-label">Person bearbeiten</span>
+      <h3 id="ep-title">—</h3>
+    </div>
+    <button id="edit-panel-close" onclick="closeEditPanel()">×</button>
+  </div>
+  <div id="edit-panel-body">
+    <div class="ep-field">
+      <label class="ep-label">Name</label>
+      <input class="ep-input" id="ep-name" type="text" placeholder="Vor- und Nachname">
+    </div>
+    <div class="ep-field">
+      <label class="ep-label">Geburtsdatum</label>
+      <input class="ep-input" id="ep-born" type="text" placeholder="z.B. 12.3.1942">
+    </div>
+    <div class="ep-field">
+      <label class="ep-label">Geburtsort</label>
+      <input class="ep-input" id="ep-place" type="text" placeholder="z.B. Bernstadt">
+    </div>
+    <div class="ep-field">
+      <label class="ep-label">Sterbedatum</label>
+      <input class="ep-input" id="ep-died" type="text" placeholder="z.B. 5.7.2001">
+    </div>
+
+    <div class="ep-field">
+      <label class="ep-label">Heiratsdatum</label>
+      <input class="ep-input" id="ep-married" type="text" placeholder="z.B. 11.7.1886">
+    </div>
+    <div class="ep-field">
+      <label class="ep-label">Beruf / Funktion</label>
+      <input class="ep-input" id="ep-role" type="text" placeholder="z.B. Maurermeister">
+    </div>
+    <div class="ep-field">
+      <label class="ep-label">Hinweis / Notiz</label>
+      <input class="ep-input" id="ep-note" type="text" placeholder="Freitext">
+    </div>
+
+    <hr class="ep-divider">
+    <div id="ep-spouse-section">
+      <span class="ep-section-title">Ehepartner hinzufügen</span>
+      <div class="ep-field">
+        <label class="ep-label">Name</label>
+        <input class="ep-input" id="ep-new-spouse-name" type="text" placeholder="Vor- und Nachname">
+      </div>
+      <div class="ep-field">
+        <label class="ep-label">Geburtsdatum</label>
+        <input class="ep-input" id="ep-new-spouse-born" type="text" placeholder="z.B. 12.3.1942">
+      </div>
+      <div class="ep-field">
+        <label class="ep-label">Sterbedatum</label>
+        <input class="ep-input" id="ep-new-spouse-died" type="text" placeholder="z.B. 5.7.2001">
+      </div>
+      <button class="ep-btn ep-btn-save" style="margin-bottom:1rem;width:100%" onclick="addSpouse()">∞ Ehepartner hinzufügen</button>
+    </div>
+
+    <hr class="ep-divider">
+    <div id="ep-child-section"><span class="ep-section-title">Kind hinzufügen</span>
+    <div class="ep-field">
+      <label class="ep-label">Name des Kindes</label>
+      <input class="ep-input" id="ep-child-name" type="text" placeholder="Vor- und Nachname">
+    </div>
+    <div class="ep-field">
+      <label class="ep-label">Geburtsdatum</label>
+      <input class="ep-input" id="ep-child-born" type="text" placeholder="z.B. 4.3.1970">
+    </div>
+    <button class="ep-btn ep-btn-save" style="margin-bottom:1rem;width:100%" onclick="addChild()">+ Kind hinzufügen</button>
+    </div>
+  </div>
+  <div id="edit-panel-foot">
+    <button class="ep-btn ep-btn-save" onclick="savePerson()">Speichern</button>
+    <button class="ep-btn ep-btn-cancel" onclick="closeEditPanel()">Abbrechen</button>
+    <button class="ep-btn ep-btn-del" id="ep-del-btn" onclick="deletePerson()" title="Person löschen">🗑 Löschen</button>
+  </div>
+</div>
+<div id="toast"></div>
+
+<main>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- STAMMVÄTER                                  -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="section-head" id="stammvaeter">
+  <span class="section-dot" style="background:var(--anc-bd)"></span>
+  <h2>Stammväter · Die direkte Linie</h2>
+  <div class="section-line"></div>
+</div>
+
+<div id="anc-timeline">
+
+  <div class="anc-row" data-id="jakob">
+    <div class="anc-line"><div class="anc-dot"></div><div class="anc-vline"></div></div>
+    <div class="family-card anc-tcard" data-id="jakob">
+      <div class="family-card-head anc" data-id="jakob" data-search="jakob walter margarete heugele willmadingen"
+           onclick="if(editMode){openEditPanel('jakob')}else if(relMode){relPick('jakob',this)}else{showModal('jakob')}">
+        <div class="fc-name">Jakob Walter</div>
+        <div class="fc-dates">* 1660 &nbsp;&nbsp; † 29.6.1689</div>
+        <div class="fc-spouse">Margarete geb. Heugele · Willmadingen</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="anc-row" data-id="bernhard">
+    <div class="anc-line"><div class="anc-dot"></div><div class="anc-vline"></div></div>
+    <div class="family-card anc-tcard" data-id="bernhard">
+      <div class="family-card-head anc" data-id="bernhard" data-search="bernhard walter anna barbara möc musketier undingen"
+           onclick="if(editMode){openEditPanel('bernhard')}else if(relMode){relPick('bernhard',this)}else{showModal('bernhard')}">
+        <div class="fc-name">Bernhard Walter</div>
+        <div class="fc-dates">* 26.10.1688 &nbsp;&nbsp; · Undingen</div>
+        <div class="fc-role">Musketier</div>
+        <div class="fc-spouse">Anna Barbara geb. Möc</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="anc-row" data-id="kaspar">
+    <div class="anc-line"><div class="anc-dot"></div><div class="anc-vline"></div></div>
+    <div class="family-card anc-tcard" data-id="kaspar">
+      <div class="family-card-head anc" data-id="kaspar" data-search="kaspar walter katharina walterin undingen"
+           onclick="if(editMode){openEditPanel('kaspar')}else if(relMode){relPick('kaspar',this)}else{showModal('kaspar')}">
+        <div class="fc-name">Kaspar Walter</div>
+        <div class="fc-dates">* 18.11.1710 &nbsp;&nbsp; ∞ 27.11.1741 &nbsp;&nbsp; · Undingen</div>
+        <div class="fc-spouse">Katharina verw. Walterin</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="anc-row" data-id="michael4">
+    <div class="anc-line"><div class="anc-dot"></div><div class="anc-vline"></div></div>
+    <div class="family-card anc-tcard" data-id="michael4">
+      <div class="family-card-head anc" data-id="michael4" data-search="michael walter maria banmüller bürger bauer undingen"
+           onclick="if(editMode){openEditPanel('michael4')}else if(relMode){relPick('michael4',this)}else{showModal('michael4')}">
+        <div class="fc-name">Michael Walter</div>
+        <div class="fc-dates">* 5.10.1745 &nbsp;&nbsp; † 19.2.1783 &nbsp;&nbsp; · Undingen</div>
+        <div class="fc-role">Bürger und Bauer &nbsp;&nbsp; ∞ 27.11.1775</div>
+        <div class="fc-spouse">Maria verw. Banmüller</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="anc-row" data-id="michael5">
+    <div class="anc-line"><div class="anc-dot"></div><div class="anc-vline"></div></div>
+    <div class="family-card anc-tcard" data-id="michael5">
+      <div class="family-card-head anc" data-id="michael5" data-search="michael walter anna ried maria reußer söldner undingen"
+           onclick="if(editMode){openEditPanel('michael5')}else if(relMode){relPick('michael5',this)}else{showModal('michael5')}">
+        <div class="fc-name">Michael Walter</div>
+        <div class="fc-dates">* 10.6.1776 &nbsp;&nbsp; † 11.5.1855 &nbsp;&nbsp; · Undingen</div>
+        <div class="fc-role">Söldner u. k. Gem. Rat</div>
+        <div class="fc-spouse">1. Anna geb. Ried *18.2.1783 &nbsp;&nbsp; †13.2.1811</div>
+        <div class="fc-spouse">2. Maria geb. Reußer *2.5.1772 &nbsp;&nbsp; †30.12.1836</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="anc-row" data-id="michael6">
+    <div class="anc-line"><div class="anc-dot"></div><div class="anc-vline"></div></div>
+    <div class="family-card anc-tcard" data-id="michael6">
+      <div class="family-card-head anc" data-id="michael6" data-search="michael walter anna häußler söldner bernstadt"
+           onclick="if(editMode){openEditPanel('michael6')}else if(relMode){relPick('michael6',this)}else{showModal('michael6')}">
+        <div class="fc-name">Michael Walter</div>
+        <div class="fc-dates">* 30.8.1804 &nbsp;&nbsp; † 2.11.1854 &nbsp;&nbsp; · Bernstadt</div>
+        <div class="fc-role">Söldner</div>
+        <div class="fc-spouse">Anna Maria geb. Häußler *24.12.1808 &nbsp;&nbsp; †17.9.1871</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="anc-row" data-id="michael7">
+    <div class="anc-line"><div class="anc-dot"></div><div class="anc-vline"></div></div>
+    <div class="family-card anc-tcard" data-id="michael7">
+      <div class="family-card-head anc" data-id="michael7" data-search="michael walter anna kasberger söldner bernstadt weidenstetten"
+           onclick="if(editMode){openEditPanel('michael7')}else if(relMode){relPick('michael7',this)}else{showModal('michael7')}">
+        <div class="fc-name">Michael Walter</div>
+        <div class="fc-dates">* 7.11.1833 &nbsp;&nbsp; † 10.1.1887 &nbsp;&nbsp; · Bernstadt</div>
+        <div class="fc-role">Söldner</div>
+        <div class="fc-spouse">Anna geb. Kasberger *10.12.1836 &nbsp;&nbsp; †1.2.1919 &nbsp;&nbsp; · Weidenstetten</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="anc-row anc-row-last" data-id="michael8">
+    <div class="anc-line"><div class="anc-dot anc-dot-last"></div></div>
+    <div class="family-card anc-tcard" data-id="michael8" style="border:2px solid var(--anc-bd)">
+      <div class="family-card-head anc" data-id="michael8" data-search="michael walter walburga kettinger maurermeister weidenstetten bernstadt"
+           onclick="if(editMode){openEditPanel('michael8')}else if(relMode){relPick('michael8',this)}else{showModal('michael8')}">
+        <div class="fc-name">Michael Walter</div>
+        <div class="fc-dates">* 28.10.1862 &nbsp;&nbsp; † 23.4.1927 &nbsp;&nbsp; · Weidenstetten / Bernstadt</div>
+        <div class="fc-role">Maurermeister und Söldner &nbsp;&nbsp; ∞ 11.7.1886</div>
+        <div class="fc-spouse">Walburga geb. Kettinger *6.3.1862 &nbsp;&nbsp; †13.11.1950</div>
+        <div style="margin-top:.5rem;font-family:'Josefin Sans',sans-serif;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)">→ 13 Kinder · 206 Nachkommen (Stand Mai 1987)</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- GENERATION 6                                -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="section-head" id="generation6" style="margin-top:3rem">
+  <span class="section-dot" style="background:var(--g6-bd)"></span>
+  <h2>Generation 6 · Die 13 Kinder von Michael &amp; Walburga Walter · mit ihren Nachkommen</h2>
+  <div class="section-line"></div>
+</div>
+
+<div class="gen6-grid" id="gen6-grid">
+
+<!-- Helper: each family block is a .family-card -->
+<!-- Format: head = Gen6 person, body = nested descendants -->
+
+</div><!-- /gen6-grid -->
+
+</main>
+
+<div class="modal-bg" id="modal-bg" onclick="closeMBg(event)">
+  <div class="modal">
+    <div class="modal-head">
+      <button class="mclose" onclick="document.getElementById('modal-bg').classList.remove('open')">×</button>
+      <h2 id="m-name"></h2>
+      <div class="mrole" id="m-role"></div>
+    </div>
+    <div class="modal-body">
+      <div class="mgrid" id="m-grid"></div>
+      <div id="m-parents"></div>
+      <div id="m-siblings"></div>
+      <div id="m-children"></div>
+    </div>
+  </div>
+</div>
+
+<footer>&nbsp;·&nbsp Erstellt von Julian Steck &nbsp;·&nbsp; </footer>
+
+<script>
+// ════════════════════════════════════════════════════════
+// DATA
+// ════════════════════════════════════════════════════════
+const P = {
+  // ── Stammväter ──────────────────────────────────────────
+  jakob:        {name:"Jakob Walter",            born:"1660",        died:"29.6.1689",  role:"Ältester bekannter Vorfahre"},
+  jakob_sp:     {name:"Margarete geb. Heugele",  place:"Willmadingen",                  spouseOf:"jakob"},
+  bernhard:     {name:"Bernhard Walter",          born:"26.10.1688",  place:"Undingen",  role:"Musketier"},
+  bernhard_sp:  {name:"Anna Barbara geb. Möc",                                           spouseOf:"bernhard"},
+  kaspar:       {name:"Kaspar Walter",            born:"18.11.1710",  place:"Undingen",  married:"27.11.1741"},
+  kaspar_sp:    {name:"Katharina verw. Walterin",                                        spouseOf:"kaspar"},
+  michael4:     {name:"Michael Walter",           born:"5.10.1745",   place:"Undingen",  died:"19.2.1783", role:"Bürger und Bauer", married:"27.11.1775"},
+  michael4_sp:  {name:"Maria verw. Banmüller",                                           spouseOf:"michael4"},
+  michael5:     {name:"Michael Walter",           born:"10.6.1776",   place:"Undingen",  died:"11.5.1855", role:"Söldner u. k.Gem.Rat"},
+  michael5_sp1: {name:"Anna geb. Ried",           born:"18.2.1783",   died:"13.2.1811",  married:"4.9.1801", spouseOf:"michael5"},
+  michael5_sp2: {name:"Maria geb. Reußer",        born:"2.5.1772",    died:"30.12.1836", spouseOf:"michael5"},
+  michael6:     {name:"Michael Walter",           born:"30.8.1804",   place:"Bernstadt", died:"2.11.1854",  role:"Söldner"},
+  michael6_sp:  {name:"Anna Maria geb. Häußler",  born:"24.12.1808",  died:"17.9.1871",  spouseOf:"michael6"},
+  michael7:     {name:"Michael Walter",           born:"7.11.1833",   place:"Bernstadt", died:"10.1.1887",  role:"Söldner"},
+  michael7_sp:  {name:"Anna geb. Kasberger",      born:"10.12.1836",  place:"Weidenstetten", died:"1.2.1919", spouseOf:"michael7"},
+  michael8:     {name:"Michael Walter",           born:"28.10.1862",  place:"Weidenstetten", died:"23.4.1927", role:"Maurermeister und Söldner", married:"11.7.1886"},
+  walburga_k:   {name:"Walburga geb. Kettinger",  born:"6.3.1862",    place:"Bernstadt", died:"13.11.1950", spouseOf:"michael8"},
+
+  // ── Generation 6 ────────────────────────────────────────
+  michaelD:     {name:"Michael Walter",    born:"12.3.1886",  died:"13.3.1952"},
+  dorothea_h:   {name:"Dorothea Hack",     born:"1.2.1886",   died:"5.9.1966",   spouseOf:"michaelD"},
+  nikolaus:     {name:"Nikolaus Walter",   born:"9.7.1887",   died:"20.12.1947"},
+  margaretha_g: {name:"Margaretha Göggelmann", born:"3.1.1892", died:"1960",     spouseOf:"nikolaus"},
+  hans_w:       {name:"Hans Walter",       born:"1.11.1888",  died:"20.12.1947"},
+  hans_w_sp:    {name:"Hans Nollander",    born:"14.1.1892",  died:"6.6.1974",   spouseOf:"hans_w"},
+  anna_w:       {name:"Anna Walter",       born:"1.11.1889",  died:"12.7.1965"},
+  georg_b:      {name:"Georg Bengel",      born:"4.8.1891",                      spouseOf:"anna_w"},
+  angelika_w:   {name:"Angelika Walter",   born:"16.1.1892",  died:"4.2.1974"},
+  georg_h:      {name:"Georg Harr",        born:"27.7.1890",  died:"13.10.1921", spouseOf:"angelika_w"},
+  georgg:       {name:"Georg Walter",      born:"8.6.1893",   died:"15.8.1972"},
+  marlya_h:     {name:"Marlya Harmes",     born:"12.1.1897",  died:"3.11.1976",  spouseOf:"georgg"},
+  helene:       {name:"Helene Walter",     born:"8.2.1895",   died:"25.10.1968"},
+  martin_o:     {name:"Martin Otte",       born:"26.3.1895",  died:"7.11.1974",  spouseOf:"helene"},
+  karlw:        {name:"Karl Walter",       born:"13.5.1896",  died:"23.8.1977"},
+  walburga_h:   {name:"Walburga Henner",                                          spouseOf:"karlw"},
+  katharina_w:  {name:"Katharina Walter",  born:"30.10.1897", died:"4.10.1928",  role:"Diakonisse"},
+  margarethe_w: {name:"Margarethe Walter", born:"14.2.1899",  died:"2.4.1982"},
+  walter_m:     {name:"Walter Miller",     note:"geschieden",                     spouseOf:"margarethe_w"},
+  babette_w:    {name:"Babette Walter",    born:"4.10.1900",  died:"20.7.1977"},
+  hans_gl:      {name:"Hans Glöckler",     born:"24.9.1900",  died:"16.10.1954", spouseOf:"babette_w"},
+  ernst_w:      {name:"Ernst Walter",      born:"27.11.1901", died:"17.1.1984"},
+  marie_g:      {name:"Marie Götz",        born:"1.8.1909",                      spouseOf:"ernst_w"},
+  pauline_w:    {name:"Pauline Walter",    born:"6.3.1903",   died:"24.2.1987"},
+  heinrich_p:   {name:"Heinrich Pöhlmann", born:"21.6.1905",                     spouseOf:"pauline_w"},
+
+  // ── Generation 7 – Michael D ────────────────────────────
+  katharina_m:  {name:"Katharina",    born:"16.1.1909"},
+  hans_mu:      {name:"Hans Müllner",                   spouseOf:"katharina_m"},
+  hans_m:       {name:"Hans",         born:"2.8.1909"},
+  gretel_pr:    {name:"Gretel Pressmar",                spouseOf:"hans_m"},
+  michael_m:    {name:"Michael",      born:"3.4.1911",   died:"Jan.1945 (verm.)"},
+  maria_l:      {name:"Maria Löw",    born:"22.1.1914",  spouseOf:"michael_m"},
+  walburga_m:   {name:"Walburga",     born:"1942",       died:"25.8.1970"},
+  wilhelm_li:   {name:"Wilhelm Lipp", born:"4.12.1941",  spouseOf:"walburga_m"},
+  anna_m:       {name:"Anna",         born:"1914",       died:"1917"},
+  otto_ha:      {name:"Otto Haller",  born:"13.1.1907",  spouseOf:"anna_m"},
+  angelika_ms:  {name:"Angelika",     born:"15.4.1916"},
+  karl_steck:   {name:"Karl Steck",   born:"29.9.1916",  died:"14.1.1998",  spouseOf:"angelika_ms"},
+  dorothea_m:   {name:"Dorothea",     born:"26.11.1921", died:"14.1.1999"},
+  frieda_m:     {name:"Frieda",       born:"2.3.1928"},
+  christian_o:  {name:"Christian Örsle", born:"12.3.1928", died:"24.6.2000", spouseOf:"frieda_m"},
+
+  // ── Generation 7 – Nikolaus ─────────────────────────────
+  anna_n:       {name:"Anna",         born:"29.8.1922",  died:"18.4.1925"},
+  wilhelm_n:    {name:"Wilhelm",      born:"16.3.1926"},
+  ralf_h:       {name:"Ralf Häge",    born:"7.9.1930",   spouseOf:"wilhelm_n"},
+  gretel_n:     {name:"Gretel",       born:"9.7.1926"},
+  hans_je:      {name:"Hans Jehle",   born:"12.1.1928",  spouseOf:"gretel_n"},
+  elisabeth_n:  {name:"Elisabeth",    born:"3.3.1953"},
+  ernst_ba:     {name:"Ernst Bach",   born:"24.10.1947", spouseOf:"elisabeth_n"},
+
+  // ── Generation 7 – Hans W ───────────────────────────────
+  anna_hw:      {name:"Anna",         born:"28.8.1922"},
+  karl_ed:      {name:"Karl Edelmann",                   spouseOf:"anna_hw"},
+  maria_hw:     {name:"Maria",        born:"2.1.1930"},
+  franz_r:      {name:"Franz Röbbilas",                  spouseOf:"maria_hw"},
+  ernst_hw:     {name:"Ernst",        born:"26.6.1924",  died:"26.6.1945", note:"Berlin, Verwundung"},
+
+  // ── Generation 7 – Anna W ───────────────────────────────
+  heinz_aw:     {name:"Heinz",        born:"4.11.1918",  note:"Verm. Rußland 1944"},
+  helga_k:      {name:"Helga Koch",   born:"22.4.1922",  spouseOf:"heinz_aw"},
+  lotte_aw:     {name:"Lotte",        born:"26.3.1920"},
+  willi_j:      {name:"Willi Jauch",  born:"30.3.1916",  died:"1.2.1978",  spouseOf:"lotte_aw"},
+
+  // ── Generation 7 – Angelika W ───────────────────────────
+  georg_aw:     {name:"Georg",        born:"12.7.1922",  note:"Vermisst Rußland Nov.1942"},
+
+  // ── Generation 7 – Helene ───────────────────────────────
+  karl_he:      {name:"Karl",         born:"26.5.1919"},
+  hedwig_g:     {name:"Hedwig Gersthauer", born:"26.3.1920", spouseOf:"karl_he"},
+  eugen_he:     {name:"Eugen",        born:"20.5.1926"},
+  hanne_w:      {name:"Hanne Werner", born:"16.1.1930",  spouseOf:"eugen_he"},
+  frieda_he:    {name:"Frieda",       born:"28.10.1931"},
+  hans_ec:      {name:"Hans Eckle",   born:"18.4.1927",  spouseOf:"frieda_he"},
+
+  // ── Generation 7 – Karl ─────────────────────────────────
+  ruth_k:       {name:"Ruth"},
+  marga_k:      {name:"Marga"},
+  theo_w:       {name:"Theo Wälde",                      spouseOf:"marga_k"},
+
+  // ── Generation 7 – Babette ──────────────────────────────
+  berta_b:      {name:"Berta",        born:"5.3.1921"},
+  hermann_s:    {name:"Hermann Schopf", born:"16.12.1915", spouseOf:"berta_b"},
+  hans_b:       {name:"Hans",         born:"11.6.1928"},
+  rosa_s:       {name:"Rosa Salzmann",                   spouseOf:"hans_b"},
+  anneliese_b:  {name:"Anneliese",    born:"22.8.1935"},
+  hans_sp:      {name:"Hans Span",    born:"21.12.1930", died:"13.11.1969", spouseOf:"anneliese_b"},
+
+  // ── Generation 7 – Ernst ────────────────────────────────
+  ferdinand_e:  {name:"Ferdinand",    born:"13.9.1929"},
+  jugeborg_h:   {name:"Jugeborg Henschel", born:"24.10.1929", spouseOf:"ferdinand_e"},
+  heinz_e:      {name:"Heinz",        born:"20.8.1932"},
+  elisabeth_w:  {name:"Elisabeth Wild",                  spouseOf:"heinz_e"},
+  karl_e:       {name:"Karl",         born:"7.4.1934"},
+  ilse_m:       {name:"Ilse Maul",    born:"17.9.1944",  spouseOf:"karl_e"},
+  otto_e:       {name:"Otto",         born:"27.2.1936"},
+  gerda_h:      {name:"Gerda Herz",   born:"14.5.1938",  spouseOf:"otto_e"},
+  babette_e:    {name:"Babette / Gerlinde", born:"30.11.1938"},
+  richard_h:    {name:"Richard Häußler", born:"30.4.1937", spouseOf:"babette_e"},
+  anna_e:       {name:"Anna",         born:"31.9.1948"},
+  emil_s:       {name:"Emil Straub",  born:"30.2.1939",  spouseOf:"anna_e"},
+  gerlinde_e:   {name:"Gerlinde",     born:"30.4.1947"},
+  ewald_h:      {name:"Ewald Heinemann", born:"25.11.1941", spouseOf:"gerlinde_e"},
+
+  // ── Generation 7 – Pauline ──────────────────────────────
+  lora_p:       {name:"Lora",         born:"9.12.1932"},
+  karl_ka:      {name:"Karl Kässmann", born:"23.1.1933", spouseOf:"lora_p"},
+  giesela_p:    {name:"Giesela",      born:"13.8.1939"},
+  guenter_mu:   {name:"Günter Mück",  born:"28.5.1938",  died:"3.7.1986",   spouseOf:"giesela_p"},
+  guenter_p:    {name:"Günter",       born:"9.6.1940"},
+  christel_k:   {name:"Christel Kocher", born:"22.6.1941", spouseOf:"guenter_p"},
+  inge_p:       {name:"Inge",         born:"21.7.1944"},
+  herbert_p:    {name:"Herbert Paul", born:"14.3.1944",  spouseOf:"inge_p"},
+
+  // ── Generation 8 – Angelika & Karl Steck ────────────────
+  dieter_st:    {name:"Dieter Steck",     born:"14.2.1942", died:"2010"},
+  ulrike_b:     {name:"Ulrike Berger",    born:"11.5.1942", died:"2020",    spouseOf:"dieter_st"},
+  karl_st:      {name:"Karl Steck",       born:"16.1.1947"},
+  annemarie_b:  {name:"Annemarie Bührle", born:"22.3.1949",                 spouseOf:"karl_st"},
+
+  // ── Generation 9 ────────────────────────────────────────
+  oliver_st:    {name:"Oliver Steck"},
+  brigitte_ki:  {name:"Brigitte Kirchner",                                   spouseOf:"oliver_st"},
+  klaus_st:     {name:"Klaus Steck"},
+  gabriele_m:   {name:"Gabriele Mayer",                                      spouseOf:"klaus_st"},
+  alexandra_st: {name:"Alexandra Schuhwerk"},
+  rainer_sh:    {name:"Rainer Schuhwerk",                                    spouseOf:"alexandra_st"},
+  reiner_st:    {name:"Reiner Steck"},
+  nadine_ma:    {name:"Nadine Mast",                                         spouseOf:"reiner_st"},
+
+  // ── Generation 10 ───────────────────────────────────────
+  julian_st:    {name:"Julian Steck"},
+  yvonne_st:    {name:"Yvonne Steck"},
+  nicolai_q:    {name:"Nicolai Quast",                                       spouseOf:"yvonne_st"},
+  nicole_st:    {name:"Nicole Steck"},
+  christian_a:  {name:"Christian Aguilar",                                   spouseOf:"nicole_st"},
+  alissia_st:   {name:"Alissia Schuhwerk"},
+  marius_st:    {name:"Marius Schuhwerk"},
+
+  // ── Generation 11 ───────────────────────────────────────
+  emilia_q:     {name:"Emilia Quast"},
+  maxim_q:      {name:"Maxim Quast"},
+  bella_a:      {name:"Bella Sophia Aguilar"},
+
+  // ── Generation 8 – others (kept from before) ────────────
+  helger_hm:    {name:"Helger",           born:"14.5.1965"},
+  gertrud_hm:   {name:"Gertrud",          born:"3.10.1938"},
+  margot_hm:    {name:"Margot",           born:"21.6.1940"},
+  marianne_hm:  {name:"Marianne",         born:"1941"},
+  karl_mm:      {name:"Karl",             born:"27.3.1938"},
+  ernst_mm:     {name:"Ernst",            born:"7.5.1939"},
+  helmut_am:    {name:"Helmut",           born:"2.3.1939"},
+  obb_am:       {name:"Obb",              born:"16.6.1950"},
+  sigrid_am:    {name:"Sigrid",           born:"12.1.1965"},
+  peter_am:     {name:"Peter",            born:"8.11.1952"},
+  rudi_am:      {name:"Rudi",             born:"7.9.1954"},
+  heidi_am:     {name:"Heidi",            born:"10.2.1960"},
+  brigitte_dm:  {name:"Brigitte",         born:"13.8.1943"},
+  helmut_dm:    {name:"Helmut",           born:"13.8.1943"},
+  doris_dm:     {name:"Doris",            born:"18.10.1948"},
+  renate_fm:    {name:"Renate",           born:"16.6.1957"},
+  nikael_n:     {name:"Nikael",           born:"16.6.1972"},
+  gerhard_n:    {name:"Gerhard",          born:"15.7.1957"},
+  roswitha_n:   {name:"Roswitha",         born:"3.4.1969"},
+  raf_n:        {name:"Raf",              born:"20.3.1964"},
+  ula_n:        {name:"Ula",              born:"20.3.1964"},
+  rainer_en:    {name:"Rainer",           born:"11.6.1973"},
+  maria_en:     {name:"Maria",            born:"16.1.1972"},
+  nikolas_en:   {name:"Nikolas",          born:"1986"},
+  ursula_aw:    {name:"Ursula",           born:"2.5.1944"},
+  waltraud_aw:  {name:"Waltraud",         born:"12.12.1946"},
+  lore_kh:      {name:"Lore",             born:"4.3.1952"},
+  karl2_kh:     {name:"Karl",             born:"27.5.1953"},
+  ernst_eu:     {name:"Ernst",            born:"18.12.1949"},
+  reinhold_eu:  {name:"Reinhold",         born:"31.5.1958"},
+  helena_eu:    {name:"Helena",           born:"6.10.1959"},
+  hans_fr:      {name:"Hans",             born:"26.4.1959"},
+  karl_fr:      {name:"Karl",             born:"28.4.1963"},
+  hans_bb:      {name:"Hans",             born:"30.6.1951"},
+  baerbel_bb:   {name:"Bärbel",           born:"16.3.1961"},
+  jagrid_hb:    {name:"Jagrid",           born:"14.12.1951"},
+  hansdieter_hb:{name:"Hans-Dieter",      born:"28.12.1954"},
+  manfred_hb:   {name:"Manfred",          born:"24.12.1956"},
+  susanna_hb:   {name:"Susanna",          born:"21.11.1965"},
+  guenter_ab:   {name:"Günter",           born:"27.3.1960"},
+  hansjuerg_ab: {name:"Hans-Jürgen",      born:"9.4.1969"},
+  gudrun_fe:    {name:"Gudrun",           born:"13.2.1951"},
+  sonja_fe:     {name:"Sonja",            born:"22.11.1955"},
+  lutz_ke:      {name:"Lutz",             born:"6.2.1968"},
+  petra_oe:     {name:"Petra",            born:"7.2.1958"},
+  peter_oe:     {name:"Peter",            born:"5.11.1959"},
+  jogen_oe:     {name:"Jogen",            born:"12.3.1966"},
+  gabi_ae:      {name:"Gabi",             born:"9.2.1963"},
+  ingrid_ae:    {name:"Ingrid",           born:"12.12.1964"},
+  heike_ae:     {name:"Heike",            born:"9.6.1966"},
+  dieter_ae:    {name:"Dieter",           born:"25.4.1967"},
+  bernd_ae:     {name:"Bernd",            born:"21.8.1970"},
+  carmen_ge:    {name:"Carmen",           born:"13.6.1965"},
+  armin_ge:     {name:"Armin",            born:"10.12.1964"},
+  guido_ge:     {name:"Guido",            born:"23.9.1973"},
+  nadine_ge:    {name:"Nadine",           born:"29.6.1977"},
+  nicole_ge:    {name:"Nicole",           born:"24.8.1980"},
+  nonika_lp:    {name:"Nonika",           born:"26.5.1959"},
+  sybilla_lp:   {name:"Sybilla",          born:"10.5.1963"},
+  uwe_gp:       {name:"Uwe",              born:"7.5.1963"},
+  elke_gp:      {name:"Elke",             born:"16.5.1969"},
+  annette_gp:   {name:"Annette",          born:"4.3.1966"},
+  volker_gp:    {name:"Volker",           born:"11.6.1967"},
+  haike_gp:     {name:"Haike",            born:"12.4.1969"},
+  klaus_gp:     {name:"Klaus",            born:"29.9.1970"},
+  michael_ip:   {name:"Michael",          born:"21.8.1965"},
+  andreas_ip:   {name:"Andreas",          born:"12.11.1966"},
+  thomas_ip:    {name:"Thomas",           born:"31.5.1968"},
+};
+
+// ── Spouse map (declared here so available to all functions) ──
+const spouseMap = {};
+function buildSpouseMap() {
+  Object.keys(spouseMap).forEach(k => delete spouseMap[k]);
+  Object.entries(P).forEach(([id, p]) => {
+    if (p.spouseOf) {
+      spouseMap[id] = p.spouseOf;
+      if (!spouseMap[p.spouseOf]) spouseMap[p.spouseOf] = id;
+    }
+  });
+}
+// (buildSpouseMap + updateStats called after parentMap is ready below)
+
+// ════════════════════════════════════════════════════════
+// FAMILY TREE STRUCTURE for Gen 6
+// ════════════════════════════════════════════════════════
+const FAMILIES = [
+  { id:"michaelD", label:"Michael Walter · Dorothea Hack", children:[
+    { id:"katharina_m" },
+    { id:"hans_m", children:[
+      {id:"helger_hm"},{id:"gertrud_hm"},{id:"margot_hm"},{id:"marianne_hm"}
+    ]},
+    { id:"michael_m", children:[{id:"karl_mm"},{id:"ernst_mm"}] },
+    { id:"walburga_m" },
+    { id:"anna_m", children:[
+      {id:"helmut_am"},{id:"obb_am"},{id:"sigrid_am"},{id:"peter_am"},{id:"rudi_am"},{id:"heidi_am"}
+    ]},
+    { id:"angelika_ms", children:[
+      { id:"dieter_st", children:[
+        { id:"oliver_st", children:[{id:"julian_st"}] },
+        { id:"klaus_st",  children:[
+          { id:"yvonne_st", children:[{id:"emilia_q"},{id:"maxim_q"}] },
+          { id:"nicole_st", children:[{id:"bella_a"}] }
+        ]}
+      ]},
+      { id:"karl_st", children:[
+        { id:"alexandra_st", children:[{id:"alissia_st"},{id:"marius_st"}] },
+        { id:"reiner_st" }
+      ]}
+    ]},
+    { id:"dorothea_m", children:[{id:"brigitte_dm"},{id:"helmut_dm"},{id:"doris_dm"}] },
+    { id:"frieda_m",   children:[{id:"renate_fm"}] },
+  ]},
+  { id:"nikolaus", label:"Nikolaus Walter · Margaretha Göggelmann", children:[
+    { id:"anna_n" },
+    { id:"wilhelm_n", children:[{id:"nikael_n"},{id:"gerhard_n"}] },
+    { id:"gretel_n",  children:[{id:"roswitha_n"},{id:"raf_n"},{id:"ula_n"}] },
+    { id:"elisabeth_n", children:[{id:"rainer_en"},{id:"maria_en"},{id:"nikolas_en"}] },
+  ]},
+  { id:"hans_w", label:"Hans Walter · Hans Nollander", children:[
+    { id:"anna_hw" },{ id:"maria_hw" },{ id:"ernst_hw" }
+  ]},
+  { id:"anna_w", label:"Anna Walter · Georg Bengel", children:[
+    { id:"heinz_aw", children:[{id:"ursula_aw"},{id:"waltraud_aw"}] },
+    { id:"lotte_aw" },
+  ]},
+  { id:"angelika_w", label:"Angelika Walter · Georg Harr", children:[
+    { id:"georg_aw" }
+  ]},
+  { id:"georgg", label:"Georg Walter · Marlya Harmes", children:[] },
+  { id:"helene", label:"Helene Walter · Martin Otte", children:[
+    { id:"karl_he",  children:[{id:"lore_kh"},{id:"karl2_kh"}] },
+    { id:"eugen_he", children:[{id:"ernst_eu"},{id:"reinhold_eu"},{id:"helena_eu"}] },
+    { id:"frieda_he",children:[{id:"hans_fr"},{id:"karl_fr"}] },
+  ]},
+  { id:"karlw", label:"Karl Walter · Walburga Henner", children:[
+    { id:"ruth_k" },{ id:"marga_k" }
+  ]},
+  { id:"katharina_w", label:"Katharina Walter · Diakonisse", children:[] },
+  { id:"margarethe_w",label:"Margarethe Walter · Walter Miller", children:[] },
+  { id:"babette_w", label:"Babette Walter · Hans Glöckler", children:[
+    { id:"berta_b",     children:[{id:"hans_bb"},{id:"baerbel_bb"}] },
+    { id:"hans_b",      children:[{id:"jagrid_hb"},{id:"hansdieter_hb"},{id:"manfred_hb"},{id:"susanna_hb"}] },
+    { id:"anneliese_b", children:[{id:"guenter_ab"},{id:"hansjuerg_ab"}] },
+  ]},
+  { id:"ernst_w", label:"Ernst Walter · Marie Götz", children:[
+    { id:"ferdinand_e", children:[{id:"gudrun_fe"},{id:"sonja_fe"}] },
+    { id:"heinz_e" },
+    { id:"karl_e",      children:[{id:"lutz_ke"}] },
+    { id:"otto_e",      children:[{id:"petra_oe"},{id:"peter_oe"},{id:"jogen_oe"}] },
+    { id:"babette_e" },
+    { id:"anna_e",      children:[{id:"gabi_ae"},{id:"ingrid_ae"},{id:"heike_ae"},{id:"dieter_ae"},{id:"bernd_ae"}] },
+    { id:"gerlinde_e",  children:[{id:"carmen_ge"},{id:"armin_ge"},{id:"guido_ge"},{id:"nadine_ge"},{id:"nicole_ge"}] },
+  ]},
+  { id:"pauline_w", label:"Pauline Walter · Heinrich Pöhlmann", children:[
+    { id:"lora_p",    children:[{id:"nonika_lp"},{id:"sybilla_lp"}] },
+    { id:"giesela_p", children:[{id:"uwe_gp"},{id:"elke_gp"}] },
+    { id:"guenter_p", children:[{id:"annette_gp"},{id:"volker_gp"},{id:"haike_gp"},{id:"klaus_gp"}] },
+    { id:"inge_p",    children:[{id:"michael_ip"},{id:"andreas_ip"},{id:"thomas_ip"}] },
+  ]},
+];
+
+// ════════════════════════════════════════════════════════
+// RENDER
+// ════════════════════════════════════════════════════════
+function dateStr(p){
+  return [p.born?'*'+p.born:'', p.died?'†'+p.died:''].filter(Boolean).join('\u2002\u2002');
+}
+
+function renderDescList(nodes, depth){
+  if(!nodes||!nodes.length) return '';
+  let html=`<ul class="desc-list">`;
+  nodes.forEach(node=>{
+    const p=P[node.id]; if(!p) return;
+    const ds=dateStr(p);
+    // Find spouse via spouseMap
+    const spId = spouseMap[node.id];
+    const spP  = spId ? P[spId] : null;
+    const searchTxt = (p.name+' '+(spP?spP.name:'')+' '+(p.note||'')).toLowerCase();
+    html+=`<li class="desc-item" data-id="${node.id}" data-search="${searchTxt}">`;
+    html+=`<span class="desc-name" onclick="if(editMode){openEditPanel('${node.id}')}else if(relMode){relPick('${node.id}',this)}else{showModal('${node.id}')}">${p.name}</span>`;
+    if(ds) html+=`<span class="desc-dates">${ds}</span>`;
+    if(p.note) html+=`<span class="desc-note">${p.note}</span>`;
+    if(spP){
+      const spDs=[spP.born?'*'+spP.born:'',spP.died?'†'+spP.died:''].filter(Boolean).join(' ');
+      const spDsFormatted = [spP.born?'*'+spP.born:'', spP.died?'  †'+spP.died:''].filter(Boolean).join('');
+      html+=`<span class="desc-spouse" style="cursor:pointer" onclick="if(editMode){openEditPanel('${spId}')}else{showModal('${spId}')}">${spP.name}${spDsFormatted?' '+spDsFormatted:''}</span>`;
+    }
+    if(node.children&&node.children.length) html+=renderDescList(node.children, depth+1);
+    html+=`</li>`;
+  });
+  html+=`</ul>`;
+  return html;
+}
+
+const grid=document.getElementById('gen6-grid');
+FAMILIES.forEach(fam=>{
+  const p=P[fam.id]; if(!p) return;
+  const ds=dateStr(p);
+  const card=document.createElement('div');
+  card.className='family-card';
+  card.dataset.famid=fam.id;
+
+  let body='';
+  if(fam.children&&fam.children.length){
+    body=renderDescList(fam.children,1);
+  } else {
+    body=`<p style="font-size:.82rem;color:var(--ink3);font-style:italic;padding:.3rem 0">Keine weiteren Nachkommen erfasst</p>`;
+  }
+
+  card.innerHTML=`
+    <div class="family-card-head" data-id="${fam.id}" data-search="${(p.name+' '+(p.spouse||'')).toLowerCase()}" onclick="if(relMode){relPick('${fam.id}',this)}else{showModal('${fam.id}')}">
+      <div class="fc-name">${p.name}</div>
+      ${ds?`<div class="fc-dates">${ds}</div>`:''}
+      ${p.spouse?`<div class="fc-spouse">${p.spouse}</div>`:''}
+      ${p.role&&!p.spouse?`<div class="fc-role">${p.role}</div>`:''}
+    </div>
+    <div class="family-card-body">${body}</div>`;
+  grid.appendChild(card);
+});
+
+// ════════════════════════════════════════════════════════
+// MODAL
+// ════════════════════════════════════════════════════════
+// ── Find siblings (same parent) ──────────────────────────
+function getSiblings(id) {
+  const pid = parentMap[id];
+  if (!pid) return [];
+  return Object.keys(parentMap).filter(k => k !== id && parentMap[k] === pid && !P[k]?.spouseOf);
+}
+
+// ── Find children ─────────────────────────────────────────
+function getChildren(id) {
+  return Object.keys(parentMap).filter(k => parentMap[k] === id && !P[k]?.spouseOf);
+}
+
+// ── Render a relation row ─────────────────────────────────
+function mRelRow(rid) {
+  const rp = P[rid]; if (!rp) return '';
+  const dates = [rp.born?'*'+rp.born:'', rp.died?'†'+rp.died:''].filter(Boolean).join(' ');
+  return `<div class="mrelrow" onclick="showModal('${rid}')">
+    <span class="mrname">${rp.name}</span>
+    ${dates?`<span class="mrdates">${dates}</span>`:''}
+    ${rp.role?`<span class="mrrole">${rp.role}</span>`:''}
+  </div>`;
+}
+
+function showModal(id){
+  const p = P[id]; if (!p) return;
+  const isSpouse = !!p.spouseOf;
+
+  document.getElementById('m-name').textContent = p.name;
+  document.getElementById('m-role').textContent = p.role || '';
+
+  // ── Info grid ──
+  let info = '';
+  if (p.born)    info += `<span class="mlbl">Geboren</span><span class="mval">${p.born}${p.place?' · '+p.place:''}</span>`;
+  if (p.died)    info += `<span class="mlbl">Gestorben</span><span class="mval">${p.died}</span>`;
+  if (p.married) info += `<span class="mlbl">Verheiratet</span><span class="mval">${p.married}</span>`;
+  if (p.note)    info += `<span class="mlbl">Hinweis</span><span class="mval">${p.note}</span>`;
+  document.getElementById('m-grid').innerHTML = info;
+
+  // ── Ehepartner ──
+  const partnerId = isSpouse ? p.spouseOf : spouseMap[id];
+  const allSpouses = isSpouse
+    ? (partnerId ? [partnerId] : [])
+    : Object.entries(P).filter(([,sp]) => sp.spouseOf === id).map(([sid]) => sid);
+
+  const spouseHtml = allSpouses.length ? `<div class="msection">
+    <span class="msection-title">Ehepartner</span>
+    ${allSpouses.map(mRelRow).join('')}
+  </div>` : '';
+
+  // ── Eltern & Geschwister — NUR für Hauptpersonen, nicht für Ehepartner ──
+  let parHtml = '', sibHtml = '';
+  if (!isSpouse) {
+    const pid = parentMap[id];
+    if (pid && P[pid]) {
+      const parentSpouseId = spouseMap[pid];
+      parHtml = `<div class="msection">
+        <span class="msection-title">Eltern</span>
+        ${mRelRow(pid)}
+        ${parentSpouseId && P[parentSpouseId] ? mRelRow(parentSpouseId) : ''}
+      </div>`;
+    }
+    const siblings = getSiblings(id);
+    if (siblings.length) {
+      sibHtml = `<div class="msection">
+        <span class="msection-title">Geschwister (${siblings.length})</span>
+        ${siblings.map(mRelRow).join('')}
+      </div>`;
+    }
+  }
+
+  // ── Kinder — immer über die Hauptperson ──
+  const childParentId = isSpouse ? p.spouseOf : id;
+  const children = getChildren(childParentId);
+  let chHtml = '';
+  if (children.length) {
+    chHtml = `<div class="msection">
+      <span class="msection-title">Kinder (${children.length})</span>
+      ${children.map(cid => {
+        const row = mRelRow(cid);
+        const grandkids = getChildren(cid);
+        const gkHtml = grandkids.length
+          ? `<div style="padding-left:.8rem;border-left:2px solid var(--bg3);margin:.1rem 0 .3rem">${grandkids.map(mRelRow).join('')}</div>`
+          : '';
+        return row + gkHtml;
+      }).join('')}
+    </div>`;
+  }
+
+  document.getElementById('m-parents').innerHTML  = parHtml;
+  document.getElementById('m-siblings').innerHTML = sibHtml;
+  document.getElementById('m-children').innerHTML = spouseHtml + chHtml;
+  document.getElementById('modal-bg').classList.add('open');
+}
+function closeMBg(e){if(e.target.id==='modal-bg')document.getElementById('modal-bg').classList.remove('open');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('modal-bg').classList.remove('open');});
+
+// ════════════════════════════════════════════════════════
+// SEARCH
+// ════════════════════════════════════════════════════════
+function doSearch(q){
+  const t=q.toLowerCase().trim();
+
+  // Ancestor cards
+  document.querySelectorAll('.anc-card').forEach(c=>{
+    const s=(c.dataset.search||'')+(c.textContent||'').toLowerCase();
+    c.classList.toggle('highlight',!!t&&s.includes(t));
+  });
+
+  // Gen6 family cards: highlight head + matching desc items
+  document.querySelectorAll('.family-card').forEach(card=>{
+    const head=card.querySelector('.family-card-head');
+    const descItems=card.querySelectorAll('.desc-item');
+    let anyMatch=false;
+    if(!t){
+      card.classList.remove('search-hidden');
+      head&&head.classList.remove('highlight');
+      descItems.forEach(d=>d.classList.remove('highlight','search-hidden'));
+      return;
+    }
+    // head
+    const hs=(head&&head.dataset.search||'')+(head&&head.textContent||'').toLowerCase();
+    const headMatch=hs.includes(t);
+    head&&head.classList.toggle('highlight',headMatch);
+    if(headMatch) anyMatch=true;
+    // desc items
+    descItems.forEach(d=>{
+      const ds=(d.dataset.search||'')+(d.textContent||'').toLowerCase();
+      const match=ds.includes(t);
+      d.classList.toggle('highlight',match);
+      if(match) anyMatch=true;
+    });
+    card.classList.toggle('search-hidden',!anyMatch);
+  });
+}
+function clearSearch(){
+  document.getElementById('search').value='';
+  doSearch('');
+}
+
+// ════════════════════════════════════════════════════════
+// RELATIONSHIP FINDER
+// ════════════════════════════════════════════════════════
+
+// Build a parent map from the FAMILIES tree + ancestors
+const parentMap = {}; // id -> parentId
+
+function buildParentMap(nodes, parentId) {
+  nodes.forEach(node => {
+    if (parentId) parentMap[node.id] = parentId;
+    if (node.children && node.children.length) buildParentMap(node.children, node.id);
+  });
+}
+
+// buildSpouseMap defined above near P
+
+// Ancestors chain
+const ANCS_IDS = ['jakob','bernhard','kaspar','michael4','michael5','michael6','michael7','michael8'];
+ANCS_IDS.forEach((id, i) => { if (i > 0) parentMap[id] = ANCS_IDS[i-1]; });
+
+// Gen6 families
+FAMILIES.forEach(fam => {
+  parentMap[fam.id] = 'michael8';
+  if (fam.children) buildParentMap(fam.children, fam.id);
+});
+
+buildSpouseMap();
+updateStats();
+
+// Get all ancestors of a node as ordered list (closest first)
+function getAncestors(id) {
+  const chain = [];
+  let cur = parentMap[id];
+  while (cur) { chain.push(cur); cur = parentMap[cur]; }
+  return chain;
+}
+
+// Find lowest common ancestor
+function lca(a, b) {
+  const aAncs = [a, ...getAncestors(a)];
+  const bSet  = new Set([b, ...getAncestors(b)]);
+  for (const node of aAncs) { if (bSet.has(node)) return node; }
+  return null;
+}
+
+function describeRelationship(idA, idB) {
+  if (idA === idB) return 'Dieselbe Person';
+
+  const aAncs = getAncestors(idA);
+  const bAncs = getAncestors(idB);
+
+  // A is direct descendant of B
+  if (aAncs.includes(idB)) {
+    const gen = aAncs.indexOf(idB) + 1;
+    const labels = ['Kind','Enkelkind','Urenkelkind','Ur-Urenkelkind','Ur-Ur-Urenkelkind'];
+    return (labels[gen-1] || gen+'. Nachkomme') + ' von ' + (P[idB]?.name || idB);
+  }
+  // B is direct descendant of A
+  if (bAncs.includes(idA)) {
+    const gen = bAncs.indexOf(idA) + 1;
+    const labels = ['Kind','Enkelkind','Urenkelkind','Ur-Urenkelkind','Ur-Ur-Urenkelkind'];
+    return (labels[gen-1] || gen+'. Nachkomme') + ' von ' + (P[idA]?.name || idA);
+  }
+
+  const common = lca(idA, idB);
+  if (!common) return 'Keine bekannte Verwandschaft';
+
+  const aDist = aAncs.indexOf(common) + 1;
+  const bDist = bAncs.indexOf(common) + 1;
+  const lo = Math.min(aDist, bDist);
+  const hi = Math.max(aDist, bDist);
+  const removal = hi - lo;
+
+  // Geschwister
+  if (lo === 1 && hi === 1) return 'Geschwister';
+
+  // Onkel/Tante-Linie: eine Person ist Kind des gemeinsamen Vorfahren
+  if (lo === 1) {
+    const prefixes = ['','Groß','Ur-Groß','Ur-Ur-Groß','Ur-Ur-Ur-Groß'];
+    const pre = prefixes[removal - 1] || ('('+( removal-1)+'x Ur-)Groß');
+    if (aDist === 1) return pre + 'onkel / ' + pre + 'tante von ' + (P[idB]?.name || idB);
+    else             return pre + 'nichte / ' + pre + 'neffe von ' + (P[idB]?.name || idB);
+  }
+
+  // Cousins: degree = lo-1, removal = hi-lo
+  const degree = lo - 1;
+  const degLabels = ['','1.','2.','3.','4.','5.','6.','7.'];
+  const degLabel = degLabels[degree] || (degree + '.');
+  const remLabel = removal === 0 ? '' : ', ' + removal + '× entfernt';
+  return 'Cousin / Cousine ' + degLabel + ' Grades' + remLabel;
+}
+
+// ── State ──
+let relMode = false;
+let relSelected = []; // [{id, el}]
+
+function toggleRelMode() {
+  relMode = !relMode;
+  document.getElementById('rel-btn').classList.toggle('active', relMode);
+  document.getElementById('rel-bar').classList.toggle('open', relMode);
+  document.body.classList.toggle('rel-mode', relMode);
+  if (!relMode) resetRelPicks();
+}
+
+function resetRelMode() {
+  relMode = false;
+  document.getElementById('rel-btn').classList.remove('active');
+  document.getElementById('rel-bar').classList.remove('open');
+  document.body.classList.remove('rel-mode');
+  resetRelPicks();
+}
+
+function resetRelPicks() {
+  relSelected.forEach(s => s.el.classList.remove('rel-selected-1','rel-selected-2'));
+  relSelected = [];
+  document.getElementById('rel-p1').textContent = 'Person 1 —';
+  document.getElementById('rel-p1').classList.remove('selected');
+  document.getElementById('rel-p2').textContent = 'Person 2 —';
+  document.getElementById('rel-p2').classList.remove('selected');
+  document.getElementById('rel-result').textContent = '';
+}
+
+function relPick(id, el) {
+  if (!relMode) return;
+
+  // If already selected, deselect
+  const existing = relSelected.findIndex(s => s.id === id);
+  if (existing !== -1) {
+    relSelected[existing].el.classList.remove('rel-selected-1','rel-selected-2');
+    relSelected.splice(existing, 1);
+    updateRelBar();
+    return;
+  }
+
+  if (relSelected.length >= 2) {
+    // Replace first, shift second
+    relSelected[0].el.classList.remove('rel-selected-1','rel-selected-2');
+    relSelected[0] = relSelected[1];
+    relSelected[0].el.classList.remove('rel-selected-2');
+    relSelected[0].el.classList.add('rel-selected-1');
+    relSelected[1] = {id, el};
+    el.classList.add('rel-selected-2');
+  } else {
+    el.classList.add(relSelected.length === 0 ? 'rel-selected-1' : 'rel-selected-2');
+    relSelected.push({id, el});
+  }
+  updateRelBar();
+}
+
+function updateRelBar() {
+  const p1el = document.getElementById('rel-p1');
+  const p2el = document.getElementById('rel-p2');
+  const res  = document.getElementById('rel-result');
+
+  if (relSelected[0]) {
+    p1el.textContent = P[relSelected[0].id]?.name || relSelected[0].id;
+    p1el.classList.add('selected');
+  } else {
+    p1el.textContent = 'Person 1 —';
+    p1el.classList.remove('selected');
+  }
+  if (relSelected[1]) {
+    p2el.textContent = P[relSelected[1].id]?.name || relSelected[1].id;
+    p2el.classList.add('selected');
+  } else {
+    p2el.textContent = 'Person 2 —';
+    p2el.classList.remove('selected');
+  }
+
+  if (relSelected.length === 2) {
+    res.textContent = '→ ' + describeRelationship(relSelected[0].id, relSelected[1].id);
+  } else {
+    res.textContent = '';
+  }
+}
+
+
+// ════════════════════════════════════════════════════════
+// EDIT MODE
+// ════════════════════════════════════════════════════════
+
+let editMode = false;
+let editingId = null;
+
+// ── LocalStorage: load overrides on startup ──────────────
+const STORE_KEY = 'walter_edits';
+
+function loadEdits() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return;
+    const edits = JSON.parse(raw);
+    // Merge saved data into P
+    Object.entries(edits.people || {}).forEach(([id, data]) => {
+      if (P[id]) Object.assign(P[id], data);
+      else P[id] = data;
+    });
+    // Merge saved children into FAMILIES tree
+    (edits.newChildren || []).forEach(({parentId, childId}) => {
+      injectChildInTree(parentId, childId);
+    });
+  } catch(e) { console.warn('Edit load error', e); }
+}
+
+function saveEdits() {
+  try {
+    // Collect all modified people (those in P that differ from original)
+    // We store the full current P object minus functions
+    const peopleSnapshot = {};
+    Object.entries(P).forEach(([id, data]) => {
+      peopleSnapshot[id] = {...data};
+    });
+    const newChildren = getStoredNewChildren();
+    localStorage.setItem(STORE_KEY, JSON.stringify({people: peopleSnapshot, newChildren}));
+  } catch(e) { console.warn('Edit save error', e); }
+}
+
+let _storedNewChildren = [];
+function getStoredNewChildren() { return _storedNewChildren; }
+
+// ── Toggle edit mode ─────────────────────────────────────
+function toggleEditMode() {
+  editMode = !editMode;
+  document.getElementById('edit-btn').classList.toggle('active', editMode);
+  document.getElementById('edit-banner').classList.toggle('open', editMode);
+  document.body.classList.toggle('edit-mode', editMode);
+  if (!editMode) closeEditPanel();
+}
+
+// ── Open panel for a person ──────────────────────────────
+function openEditPanel(id) {
+  if (!editMode) return;
+  editingId = id;
+  const p = P[id] || {};
+  const isSpouse = !!p.spouseOf;
+
+  document.getElementById('ep-mode-label').textContent = isSpouse ? 'Ehepartner bearbeiten' : 'Person bearbeiten';
+  document.getElementById('ep-title').textContent = p.name || id;
+  document.getElementById('ep-name').value    = p.name || '';
+  document.getElementById('ep-born').value    = p.born || '';
+  document.getElementById('ep-died').value    = p.died || '';
+  document.getElementById('ep-place').value   = p.place   || '';
+  document.getElementById('ep-married').value = p.married || '';
+  document.getElementById('ep-role').value    = p.role    || '';
+  document.getElementById('ep-note').value    = p.note    || '';
+  document.getElementById('ep-child-name').value = '';
+  document.getElementById('ep-child-born').value = '';
+  document.getElementById('ep-new-spouse-name').value = '';
+  document.getElementById('ep-new-spouse-born').value = '';
+  document.getElementById('ep-new-spouse-died').value = '';
+
+  // Show/hide fields based on whether this is a spouse entry
+  const spouseOnlyFields = ['ep-place','ep-married','ep-role','ep-note'];
+  const childSection = document.getElementById('ep-child-section');
+  const spouseSection = document.getElementById('ep-spouse-section');
+  if (isSpouse) {
+    spouseOnlyFields.forEach(f => {
+      const row = document.getElementById(f)?.closest('.ep-field');
+      if (row) row.style.display = 'none';
+    });
+    if (childSection)  childSection.style.display  = 'none';
+    if (spouseSection) spouseSection.style.display = 'none';
+  } else {
+    spouseOnlyFields.forEach(f => {
+      const row = document.getElementById(f)?.closest('.ep-field');
+      if (row) row.style.display = '';
+    });
+    if (childSection)  childSection.style.display  = '';
+    if (spouseSection) spouseSection.style.display = '';
+  }
+
+  // Hide delete button for core ancestor entries
+  const delBtn = document.getElementById('ep-del-btn');
+  if (delBtn) {
+    const isAnc = ['jakob','bernhard','kaspar','michael4','michael5','michael6','michael7','michael8'].includes(editingId);
+    delBtn.style.display = isAnc ? 'none' : '';
+  }
+
+  document.getElementById('edit-panel').classList.add('open');
+}
+
+function closeEditPanel() {
+  document.getElementById('edit-panel').classList.remove('open');
+  editingId = null;
+}
+
+// ── Save person edits ─────────────────────────────────────
+function savePerson() {
+  if (!editingId) return;
+  const p = P[editingId] || {};
+  const isSpouse = !!p.spouseOf;
+  // For spouses: only name, born, died. For main persons: all fields.
+  const fields = isSpouse
+    ? ['name','born','died']
+    : ['name','born','place','died','married','role','note'];
+  fields.forEach(f => {
+    const el = document.getElementById('ep-' + f);
+    if (!el) return;
+    const val = el.value.trim();
+    if (val) P[editingId][f] = val;
+    else delete P[editingId][f];
+  });
+  // Rebuild spouseMap after any edits
+  buildSpouseMap();
+  saveEdits();
+  rebuildPage();
+  closeEditPanel();
+  showToast('Gespeichert ✓');
+}
+
+// ── Add spouse ───────────────────────────────────────────
+function addSpouse() {
+  if (!editingId) return;
+  const name = document.getElementById('ep-new-spouse-name').value.trim();
+  if (!name) { showToast('Bitte Namen eingeben'); return; }
+  const born = document.getElementById('ep-new-spouse-born').value.trim();
+  const died = document.getElementById('ep-new-spouse-died').value.trim();
+
+  // Check if a spouse already exists
+  if (spouseMap[editingId]) {
+    showToast('Bereits ein Ehepartner eingetragen');
+    return;
+  }
+
+  const spouseId = 'sp_' + Date.now();
+  P[spouseId] = { name, spouseOf: editingId };
+  if (born) P[spouseId].born = born;
+  if (died) P[spouseId].died = died;
+
+  buildSpouseMap();
+  saveEdits();
+  rebuildPage();
+  document.getElementById('ep-new-spouse-name').value = '';
+  document.getElementById('ep-new-spouse-born').value = '';
+  document.getElementById('ep-new-spouse-died').value = '';
+  showToast('Ehepartner hinzugefügt ✓');
+  setTimeout(() => openEditPanel(editingId), 100);
+}
+
+// ── Delete person ────────────────────────────────────────
+function deletePerson() {
+  if (!editingId) return;
+  const p = P[editingId];
+  if (!p) return;
+  const name = p.name || editingId;
+
+  if (!confirm(`"${name}" wirklich löschen?`)) return;
+
+  // If this is a spouse entry: just remove from P and spouseMap
+  if (p.spouseOf) {
+    const partnerId = p.spouseOf;
+    delete P[editingId];
+    delete spouseMap[editingId];
+    delete spouseMap[partnerId];
+    // rebuild spouseMap cleanly
+    buildSpouseMap();
+    saveEdits();
+    rebuildPage();
+    closeEditPanel();
+    showToast(`"${name}" gelöscht`);
+    return;
+  }
+
+  // If this is a main person: remove from FAMILIES tree + from P
+  // Also remove their spouse entry if exists
+  const spId = spouseMap[editingId];
+  if (spId) {
+    delete P[spId];
+    delete spouseMap[spId];
+    delete spouseMap[editingId];
+  }
+  delete P[editingId];
+  delete parentMap[editingId];
+
+  // Remove from FAMILIES tree
+  function removeFromTree(nodes) {
+    for (let i = nodes.length - 1; i >= 0; i--) {
+      if (nodes[i].id === editingId) { nodes.splice(i, 1); continue; }
+      if (nodes[i].children) removeFromTree(nodes[i].children);
+    }
+  }
+  FAMILIES.forEach(fam => {
+    if (fam.children) removeFromTree(fam.children);
+  });
+
+  buildSpouseMap();
+  saveEdits();
+  rebuildPage();
+  closeEditPanel();
+  showToast(`"${name}" gelöscht`);
+}
+
+// ── Add child ─────────────────────────────────────────────
+function addChild() {
+  if (!editingId) return;
+  const childName = document.getElementById('ep-child-name').value.trim();
+  if (!childName) { showToast('Bitte Namen eingeben'); return; }
+  const childBorn = document.getElementById('ep-child-born').value.trim();
+
+  // Generate unique ID
+  const childId = 'new_' + Date.now();
+  P[childId] = { name: childName, cls: inferChildCls(editingId) };
+  if (childBorn) P[childId].born = childBorn;
+
+  // Add to tree
+  injectChildInTree(editingId, childId);
+  _storedNewChildren.push({parentId: editingId, childId});
+
+  saveEdits();
+  rebuildPage();
+  document.getElementById('ep-child-name').value = '';
+  document.getElementById('ep-child-born').value = '';
+  document.getElementById('ep-new-spouse-name').value = '';
+  document.getElementById('ep-new-spouse-born').value = '';
+  document.getElementById('ep-new-spouse-died').value = '';
+  showToast('Kind hinzugefügt ✓');
+  // Re-open panel for same person
+  setTimeout(() => openEditPanel(editingId), 100);
+}
+
+function inferChildCls(parentId) {
+  const parentCls = P[parentId]?.cls || 'g7';
+  const order = ['anc','g6','g7','g8','g9','g10','g11'];
+  const idx = order.indexOf(parentCls);
+  return order[Math.min(idx + 1, order.length - 1)];
+}
+
+// Inject a child into FAMILIES tree structure
+function injectChildInTree(parentId, childId) {
+  function inject(nodes) {
+    for (const node of nodes) {
+      if (node.id === parentId) {
+        if (!node.children) node.children = [];
+        if (!node.children.find(c => c.id === childId)) {
+          node.children.push({id: childId, children: []});
+        }
+        return true;
+      }
+      if (node.children && inject(node.children)) return true;
+    }
+    return false;
+  }
+  // Try FAMILIES
+  for (const fam of FAMILIES) {
+    if (fam.id === parentId) {
+      if (!fam.children) fam.children = [];
+      if (!fam.children.find(c => c.id === childId)) {
+        fam.children.push({id: childId, children: []});
+      }
+      return;
+    }
+    if (fam.children && inject(fam.children)) return;
+  }
+}
+
+// ── Rebuild page after edits ──────────────────────────────
+function rebuildPage() {
+  // Ancestors now use family-card-head structure — rebuilt via grid below
+
+  // Rebuild gen6 grid completely
+  const grid = document.getElementById('gen6-grid');
+  grid.innerHTML = '';
+  FAMILIES.forEach(fam => {
+    const p = P[fam.id]; if (!p) return;
+    const ds = dateStr(p);
+    const card = document.createElement('div');
+    card.className = 'family-card';
+    card.dataset.famid = fam.id;
+    let body = '';
+    if (fam.children && fam.children.length) {
+      body = renderDescList(fam.children, 1);
+    } else {
+      body = `<p style="font-size:.82rem;color:var(--ink3);font-style:italic;padding:.3rem 0">Keine weiteren Nachkommen erfasst</p>`;
+    }
+    const spId2 = typeof spouseMap !== 'undefined' ? spouseMap[fam.id] : null;
+    const spP2  = spId2 ? P[spId2] : null;
+    const spHtml = spP2
+      ? `<div class="fc-spouse" onclick="event.stopPropagation();if(editMode){openEditPanel('${spId2}')}else{showModal('${spId2}')}" style="cursor:pointer">${spP2.name}${spP2.born?' *'+spP2.born:''}${spP2.died?'   †'+spP2.died:''}</div>`
+      : (p.role ? `<div class="fc-role">${p.role}</div>` : '');
+    const searchStr = (p.name+' '+(spP2?spP2.name:'')).toLowerCase();
+    card.innerHTML = `
+      <div class="family-card-head" data-id="${fam.id}" data-search="${searchStr}"
+           onclick="if(editMode){openEditPanel('${fam.id}')}else if(relMode){relPick('${fam.id}',this)}else{showModal('${fam.id}')}">
+        <div class="fc-name">${p.name}</div>
+        ${ds ? `<div class="fc-dates">${ds}</div>` : ''}
+        ${spHtml}
+      </div>
+      <div class="family-card-body">${body}</div>`;
+    grid.appendChild(card);
+  });
+
+  // Rebuild parentMap and spouseMap
+  Object.keys(parentMap).forEach(k => delete parentMap[k]);
+  ANCS_IDS.forEach((id, i) => { if (i > 0) parentMap[id] = ANCS_IDS[i-1]; });
+  FAMILIES.forEach(fam => {
+    parentMap[fam.id] = 'michael8';
+    if (fam.children) buildParentMap(fam.children, fam.id);
+  });
+  buildSpouseMap();
+  updateStats();
+}
+
+// ── Toast notification ────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ── Hook edit clicks into existing click handlers ─────────
+// We patch the anc-card clicks after load
+document.querySelectorAll('.anc-card').forEach(card => {
+  const id = card.dataset.id;
+  if (!id) return;
+  const orig = card.getAttribute('onclick');
+  card.setAttribute('onclick',
+    `if(editMode){openEditPanel('${id}')}else if(relMode){relPick('${id}',this)}else{showModal('${id}')}`
+  );
+});
+
+// ── Load saved edits on startup ───────────────────────────
+loadEdits();
+if (Object.keys(localStorage).includes(STORE_KEY)) {
+  rebuildPage();
+}
+
+// Fill spouse info on static ancestor cards
+document.querySelectorAll('.anc-card').forEach(card => {
+  const id = card.dataset.id;
+  if (!id) return;
+  const spouses = Object.entries(P).filter(([,p]) => p.spouseOf === id);
+  const spDiv = card.querySelector('.anc-spouse');
+  if (spDiv && spouses.length) {
+    // remove existing, re-render
+    card.querySelectorAll('.anc-spouse').forEach(el => el.remove());
+    spouses.forEach(([spId, sp]) => {
+      const el = document.createElement('div');
+      el.className = 'anc-spouse';
+      const ds = [sp.born?'*'+sp.born:'', sp.died?'†'+sp.died:''].filter(Boolean).join(' ');
+      const spBorn = sp.born ? '*'+sp.born : '';
+      const spDied = sp.died ? '  †'+sp.died : '';
+      const spDsFmt = spBorn + spDied;
+      el.innerHTML = sp.name + (spDsFmt ? ' <span style="font-family:Josefin Sans,sans-serif;font-size:.72rem;color:var(--ink3)">' + spDsFmt + '</span>' : '');
+      el.style.cursor = 'pointer';
+      el.onclick = (e) => { e.stopPropagation(); if(editMode) openEditPanel(spId); else showModal(spId); };
+      card.appendChild(el);
+    });
+  }
+});
+
+
+// ════════════════════════════════════════════════════════
+// STATS COUNTER
+// ════════════════════════════════════════════════════════
+function updateStats() {
+  const counts = {1:0, 2:0, 3:0, 4:0, 5:0};
+  let total = 0;
+
+  function countDown(nodeId, depth) {
+    const children = getChildren(nodeId);
+    children.forEach(cid => {
+      if (P[cid]?.spouseOf) return;
+      total++;
+      counts[Math.min(depth, 5)] = (counts[Math.min(depth, 5)] || 0) + 1;
+      countDown(cid, depth + 1);
+    });
+  }
+
+  countDown('michael8', 1);
+
+  const el = (id, val) => { const e = document.getElementById(id); if(e) e.textContent = val; };
+  el('cnt-g1', counts[1] || 0);
+  el('cnt-g2', counts[2] || 0);
+  el('cnt-g3', counts[3] || 0);
+  el('cnt-g4', counts[4] || 0);
+  el('cnt-g5', counts[5] || 0);
+  el('cnt-total', total);
+}
+
+</script>
+</body>
+</html>
